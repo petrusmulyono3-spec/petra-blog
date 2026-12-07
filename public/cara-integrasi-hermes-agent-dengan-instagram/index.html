@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cara Integrasi Hermes Agent dengan Instagram (Posting Reels Otomatis) · Petra AI</title>
+<meta name="description" content="Sambungkan Hermes Agent ke akun Instagram profesional lewat Instagram API supaya agen bisa menerbitkan Reels dan foto otomatis dari VPS.">
+<link rel="canonical" href="https://petrusmulyono.tech/cara-integrasi-hermes-agent-dengan-instagram/">
+<meta property="og:title" content="Cara Integrasi Hermes Agent dengan Instagram (Posting Reels Otomatis)"><meta property="og:description" content="Sambungkan Hermes Agent ke akun Instagram profesional lewat Instagram API supaya agen bisa menerbitkan Reels dan foto otomatis dari VPS.">
+<meta property="og:url" content="https://petrusmulyono.tech/cara-integrasi-hermes-agent-dengan-instagram/"><meta property="og:type" content="article"><meta property="og:site_name" content="Petra AI">
+<meta name="google-adsense-account" content="ca-pub-3096058079184979">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3096058079184979" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d2bd8'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='Georgia'%3EP%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cara Integrasi Hermes Agent dengan Instagram (Posting Reels Otomatis)", "description": "Sambungkan Hermes Agent ke akun Instagram profesional lewat Instagram API supaya agen bisa menerbitkan Reels dan foto otomatis dari VPS.", "datePublished": "2026-12-07", "author": {"@type": "Person", "name": "Petrus Mulyono"}, "publisher": {"@type": "Organization", "name": "Petra AI"}, "mainEntityOfPage": "https://petrusmulyono.tech/cara-integrasi-hermes-agent-dengan-instagram/", "inLanguage": "id"}</script></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="/"><span class="logo">P</span>Petra AI</a><nav class="menu"><a href="/">Beranda</a><a href="/tutorial/" class="on">Tutorial</a><a href="/aplikasi/">Aplikasi</a><a href="/tentang/">Tentang</a><a href="/kontak/">Kontak</a></nav></div></header>
+<main><article class="art wrap"><div class="crumb"><a href="/">Beranda</a> › <a href="/tutorial/#integrasi-media-sosial">Integrasi Media Sosial</a></div>
+<h1>Cara Integrasi Hermes Agent dengan Instagram (Posting Reels Otomatis)</h1><p class="lead">Sambungkan Hermes Agent ke akun Instagram profesional lewat Instagram API supaya agen bisa menerbitkan Reels dan foto otomatis dari VPS.</p>
+<div class="meta">Oleh Petrus Mulyono · 7 Desember 2026 · 3 menit baca</div>
+<nav class="toc"><b>Isi artikel</b><ol><li><a href="#pro">1. Ubah akun menjadi profesional</a></li><li><a href="#app">2. Tambahkan Instagram ke aplikasi Meta</a></li><li><a href="#id">3. Cari ID akun Instagram</a></li><li><a href="#url">4. Video harus punya alamat publik</a></li><li><a href="#terbit">5. Terbitkan Reels dalam tiga langkah</a></li><li><a href="#batas">Batas dan masa berlaku token</a></li><li><a href="#hermes">6. Ajari Hermes</a></li><li><a href="#masalah">Kalau ada masalah</a></li></ol></nav>
+<p>Instagram menyediakan API resmi untuk menerbitkan foto, video, dan Reels, tetapi hanya untuk <b>akun profesional</b> (Bisnis atau Kreator). Di artikel ini kita menyambungkan Hermes Agent ke akun Instagram supaya ia bisa memposting Reels sendiri.</p>
+<div class="note">Langkah di bawah memakai "Instagram API with Instagram Login", jalur paling sederhana untuk akun milik sendiri. Tampilan dasbor Meta bisa berubah, jadi cari menu dengan arti yang sama kalau namanya sedikit berbeda.</div>
+<h2 id="pro">1. Ubah akun menjadi profesional</h2>
+<p>Di aplikasi Instagram, buka Pengaturan → Jenis akun dan alat → Beralih ke akun profesional. Pilih Kreator atau Bisnis. Gratis dan bisa dikembalikan kapan saja.</p>
+<h2 id="app">2. Tambahkan Instagram ke aplikasi Meta</h2>
+<ol><li>Buka Meta for Developers. Pakai aplikasi yang sama dengan integrasi Facebook, atau buat aplikasi baru.</li><li>Tambahkan produk Instagram, lalu pilih pengaturan API dengan Instagram Login.</li><li>Tambahkan akun Instagram Anda dan izinkan aksesnya.</li><li>Buat token akses untuk akun tersebut, lalu salin tokennya.</li></ol>
+<div class="cmd"><code>https://developers.facebook.com/apps</code><button type="button" class="copy">Salin</button></div>
+<p>Izin yang dibutuhkan untuk menerbitkan konten:</p>
+<div class="cmd"><code>instagram_business_basic</code><button type="button" class="copy">Salin</button></div>
+<div class="cmd"><code>instagram_business_content_publish</code><button type="button" class="copy">Salin</button></div>
+<h2 id="id">3. Cari ID akun Instagram</h2>
+<p>Di VPS, simpan token di file khusus seperti pada integrasi Facebook:</p>
+<div class="cmd"><code>mkdir -p /root/instagram &amp;&amp; nano /root/instagram/ig.env</code><button type="button" class="copy">Salin</button></div>
+<pre class="code">IG_TOKEN=TOKEN_INSTAGRAM</pre>
+<div class="cmd"><code>chmod 600 /root/instagram/ig.env</code><button type="button" class="copy">Salin</button></div>
+<p>Lalu tanyakan ID akun Anda:</p>
+<div class="cmd"><code>source /root/instagram/ig.env &amp;&amp; curl &quot;https://graph.instagram.com/v26.0/me?fields=user_id,username&amp;access_token=$IG_TOKEN&quot;</code><button type="button" class="copy">Salin</button></div>
+<p>Tambahkan nilai <code class="i">user_id</code> ke file <code class="i">ig.env</code> sebagai baris <code class="i">IG_ID=...</code>.</p>
+<h2 id="url">4. Video harus punya alamat publik</h2>
+<p>Ini bagian yang sering membuat orang bingung. Instagram tidak menerima unggahan file langsung untuk cara standar. Instagram mengambil sendiri videonya dari sebuah <b>alamat https publik</b>. Kalau VPS Anda sudah punya domain dengan Caddy, taruh video di folder yang disajikan web server, misalnya:</p>
+<div class="cmd"><code>https://domainkamu.com/media/reels-1.mp4</code><button type="button" class="copy">Salin</button></div>
+<p>Hapus video dari folder itu setelah diterbitkan supaya tidak menumpuk.</p>
+<h2 id="terbit">5. Terbitkan Reels dalam tiga langkah</h2>
+<p><b>Langkah A: buat wadah (container).</b> Instagram mulai mengambil dan memproses video.</p>
+<div class="cmd"><code>source /root/instagram/ig.env &amp;&amp; curl -X POST &quot;https://graph.instagram.com/v26.0/$IG_ID/media&quot; -d &quot;media_type=REELS&quot; -d &quot;video_url=https://domainkamu.com/media/reels-1.mp4&quot; -d &quot;caption=Caption Reels kamu&quot; -d &quot;access_token=$IG_TOKEN&quot;</code><button type="button" class="copy">Salin</button></div>
+<p>Balasannya berisi <code class="i">id</code> wadah. Catat nilainya.</p>
+<p><b>Langkah B: tunggu sampai siap.</b> Ulangi setiap 30 detik sampai statusnya <code class="i">FINISHED</code>.</p>
+<div class="cmd"><code>curl &quot;https://graph.instagram.com/v26.0/ID_WADAH?fields=status_code&amp;access_token=$IG_TOKEN&quot;</code><button type="button" class="copy">Salin</button></div>
+<p><b>Langkah C: terbitkan.</b></p>
+<div class="cmd"><code>curl -X POST &quot;https://graph.instagram.com/v26.0/$IG_ID/media_publish&quot; -d &quot;creation_id=ID_WADAH&quot; -d &quot;access_token=$IG_TOKEN&quot;</code><button type="button" class="copy">Salin</button></div>
+<h2 id="batas">Batas dan masa berlaku token</h2>
+<ul><li>Instagram membatasi jumlah posting lewat API per 24 jam. Untuk akun pribadi atau usaha kecil, batas ini jauh di atas kebutuhan harian.</li><li>Token Instagram jangka panjang berlaku sekitar 60 hari dan bisa diperpanjang sebelum habis. Minta Hermes mengingatkan Anda, atau jadwalkan perpanjangan otomatis.</li></ul>
+<h2 id="hermes">6. Ajari Hermes</h2>
+<div class="note">"Untuk menerbitkan Reels ke Instagram: salin video ke folder media web server, buat wadah dengan media_type=REELS, cek status_code setiap 30 detik sampai FINISHED, lalu panggil media_publish. Baca token dari /root/instagram/ig.env dan jangan pernah menampilkannya. Tunjukkan draf caption ke saya sebelum menerbitkan."</div>
+<h2 id="masalah">Kalau ada masalah</h2>
+<table><tr><th>Masalah</th><th>Solusi</th></tr>
+<tr><td>Status ERROR pada wadah</td><td>Pastikan video MP4 dengan rasio 9:16 dan alamatnya bisa dibuka publik tanpa login.</td></tr>
+<tr><td>Izin ditolak</td><td>Pastikan akun sudah profesional dan izin content_publish sudah diberikan saat membuat token.</td></tr>
+<tr><td>Token kedaluwarsa</td><td>Buat token baru di dasbor Meta, lalu perbarui file ig.env.</td></tr></table>
+</article>
+<section class="related wrap"><h2 class="sec-h" style="margin-top:0">Baca juga</h2><div class="grid"><a class="card" href="/cara-integrasi-hermes-agent-dengan-youtube/"><span class="cat">Integrasi Media Sosial</span><h3>Cara Integrasi Hermes Agent dengan YouTube (Upload Video Otomatis)</h3><p>Sambungkan Hermes Agent ke channel YouTube lewat YouTube Data API supaya agen bisa mengunggah video sendiri dari VPS, lengkap dengan skrip Python siap pakai.</p><span class="meta">7 Desember 2026 · 3 menit baca</span></a><a class="card" href="/cara-integrasi-hermes-agent-dengan-halaman-facebook/"><span class="cat">Integrasi Media Sosial</span><h3>Cara Integrasi Hermes Agent dengan Halaman Facebook</h3><p>Hubungkan Hermes Agent ke Halaman Facebook lewat Graph API supaya agen bisa memposting teks dan video ke Halaman Anda secara otomatis.</p><span class="meta">7 Desember 2026 · 3 menit baca</span></a><a class="card" href="/apa-itu-hermes-agent/"><span class="cat">Mengenal Agen AI</span><h3>Apa Itu Hermes Agent? Penjelasan Sederhana untuk Pemula</h3><p>Hermes Agent adalah agen AI gratis dan open source yang bisa bekerja sendiri, mengingat pengalaman, dan disambungkan ke Telegram. Ini bedanya dengan chatbot biasa.</p><span class="meta">7 Desember 2026 · 3 menit baca</span></a></div></section></main>
+<footer><div class="wrap"><div><b>Petra AI</b> · Tutorial AI, agen Hermes, dan otomasi untuk kreator & UMKM Indonesia<br>© 2026 Petrus Mulyono</div>
+<div><a href="/tentang/">Tentang</a><a href="/kontak/">Kontak</a><a href="/kebijakan-privasi/">Kebijakan Privasi</a><a href="/syarat-penggunaan/">Syarat Penggunaan</a><a href="/sitemap.xml">Peta situs</a></div></div></footer>
+<script src="/assets/site.js" defer></script>
+</body></html>

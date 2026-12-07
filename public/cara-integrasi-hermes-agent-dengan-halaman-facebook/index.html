@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cara Integrasi Hermes Agent dengan Halaman Facebook · Petra AI</title>
+<meta name="description" content="Hubungkan Hermes Agent ke Halaman Facebook lewat Graph API supaya agen bisa memposting teks dan video ke Halaman Anda secara otomatis.">
+<link rel="canonical" href="https://petrusmulyono.tech/cara-integrasi-hermes-agent-dengan-halaman-facebook/">
+<meta property="og:title" content="Cara Integrasi Hermes Agent dengan Halaman Facebook"><meta property="og:description" content="Hubungkan Hermes Agent ke Halaman Facebook lewat Graph API supaya agen bisa memposting teks dan video ke Halaman Anda secara otomatis.">
+<meta property="og:url" content="https://petrusmulyono.tech/cara-integrasi-hermes-agent-dengan-halaman-facebook/"><meta property="og:type" content="article"><meta property="og:site_name" content="Petra AI">
+<meta name="google-adsense-account" content="ca-pub-3096058079184979">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3096058079184979" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d2bd8'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='Georgia'%3EP%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cara Integrasi Hermes Agent dengan Halaman Facebook", "description": "Hubungkan Hermes Agent ke Halaman Facebook lewat Graph API supaya agen bisa memposting teks dan video ke Halaman Anda secara otomatis.", "datePublished": "2026-12-07", "author": {"@type": "Person", "name": "Petrus Mulyono"}, "publisher": {"@type": "Organization", "name": "Petra AI"}, "mainEntityOfPage": "https://petrusmulyono.tech/cara-integrasi-hermes-agent-dengan-halaman-facebook/", "inLanguage": "id"}</script></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="/"><span class="logo">P</span>Petra AI</a><nav class="menu"><a href="/">Beranda</a><a href="/tutorial/" class="on">Tutorial</a><a href="/aplikasi/">Aplikasi</a><a href="/tentang/">Tentang</a><a href="/kontak/">Kontak</a></nav></div></header>
+<main><article class="art wrap"><div class="crumb"><a href="/">Beranda</a> › <a href="/tutorial/#integrasi-media-sosial">Integrasi Media Sosial</a></div>
+<h1>Cara Integrasi Hermes Agent dengan Halaman Facebook</h1><p class="lead">Hubungkan Hermes Agent ke Halaman Facebook lewat Graph API supaya agen bisa memposting teks dan video ke Halaman Anda secara otomatis.</p>
+<div class="meta">Oleh Petrus Mulyono · 7 Desember 2026 · 3 menit baca</div>
+<nav class="toc"><b>Isi artikel</b><ol><li><a href="#siapkan">1. Yang perlu disiapkan</a></li><li><a href="#app">2. Buat aplikasi Meta</a></li><li><a href="#token">3. Ambil token Halaman</a></li><li><a href="#simpan">4. Simpan token di VPS</a></li><li><a href="#posting">5. Coba posting dari VPS</a></li><li><a href="#hermes">6. Ajari Hermes</a></li><li><a href="#masalah">Kalau ada masalah</a></li></ol></nav>
+<p>Facebook tidak mengizinkan aplikasi memposting otomatis ke profil pribadi, tetapi mengizinkannya untuk <b>Halaman</b> (Page). Jadi kalau Anda ingin Hermes Agent mengunggah video atau posting rutin, siapkan dulu Halaman Facebook untuk usaha atau channel Anda.</p>
+<p>Kita akan memakai Graph API resmi dari Meta. Prosesnya: membuat aplikasi di Meta for Developers, mengambil token Halaman, lalu memberi Hermes perintah untuk memposting.</p>
+<div class="note">Tampilan dasbor Meta cukup sering berubah. Kalau nama menu di layar Anda sedikit berbeda, cari menu dengan arti yang sama.</div>
+<h2 id="siapkan">1. Yang perlu disiapkan</h2>
+<ul><li>Halaman Facebook yang Anda kelola sebagai admin.</li><li>Akun Meta for Developers. Daftar gratis dengan akun Facebook Anda.</li><li>Hermes Agent yang sudah berjalan, sebaiknya di VPS.</li></ul>
+<div class="cmd"><code>https://developers.facebook.com/apps</code><button type="button" class="copy">Salin</button></div>
+<h2 id="app">2. Buat aplikasi Meta</h2>
+<ol><li>Di halaman Apps, klik Create App.</li><li>Pilih kegunaan yang berhubungan dengan mengelola Halaman, misalnya "Manage everything on your Page".</li><li>Beri nama aplikasi, misalnya <code class="i">Hermes Posting</code>, lalu selesaikan pembuatannya.</li><li>Catat <b>App ID</b> dan <b>App Secret</b> dari menu App settings → Basic.</li></ol>
+<p>Selama aplikasi dipakai untuk Halaman milik Anda sendiri dan Anda tercatat sebagai admin aplikasi, Anda bisa langsung mengujinya tanpa menunggu peninjauan aplikasi.</p>
+<h2 id="token">3. Ambil token Halaman</h2>
+<p>Buka Graph API Explorer, pilih aplikasi Anda, pilih <b>User Token</b>, lalu tambahkan tiga izin ini:</p>
+<div class="cmd"><code>pages_show_list</code><button type="button" class="copy">Salin</button></div>
+<div class="cmd"><code>pages_read_engagement</code><button type="button" class="copy">Salin</button></div>
+<div class="cmd"><code>pages_manage_posts</code><button type="button" class="copy">Salin</button></div>
+<div class="cmd"><code>https://developers.facebook.com/tools/explorer</code><button type="button" class="copy">Salin</button></div>
+<p>Klik Generate Access Token dan pilih Halaman Anda. Token yang muncul hanya berlaku singkat. Tukar menjadi token jangka panjang dengan membuka alamat berikut di peramban, setelah mengganti tiga nilai di dalamnya:</p>
+<div class="cmd"><code>https://graph.facebook.com/v26.0/oauth/access_token?grant_type=fb_exchange_token&amp;client_id=APP_ID&amp;client_secret=APP_SECRET&amp;fb_exchange_token=TOKEN_SINGKAT</code><button type="button" class="copy">Salin</button></div>
+<p>Dengan token jangka panjang itu, minta daftar Halaman Anda di Graph API Explorer:</p>
+<div class="cmd"><code>me/accounts</code><button type="button" class="copy">Salin</button></div>
+<p>Hasilnya berisi <b>id</b> Halaman dan <b>access_token</b> Halaman. Token Halaman yang didapat dari token pengguna jangka panjang biasanya tidak kedaluwarsa selama Anda tidak mengganti kata sandi atau mencabut izin.</p>
+<div class="warn">Token Halaman sama berharganya dengan kata sandi Halaman Anda. Jangan menempelkannya di chat, video, atau GitHub. Blur saat merekam layar.</div>
+<h2 id="simpan">4. Simpan token di VPS</h2>
+<p>Simpan token di file yang hanya bisa dibaca root:</p>
+<div class="cmd"><code>mkdir -p /root/facebook &amp;&amp; nano /root/facebook/fb.env</code><button type="button" class="copy">Salin</button></div>
+<p>Isi file dengan dua baris berikut, ganti dengan nilai Anda, lalu simpan dengan <code class="i">Ctrl+O</code> dan keluar dengan <code class="i">Ctrl+X</code>:</p>
+<pre class="code">FB_PAGE_ID=ID_HALAMAN
+FB_PAGE_TOKEN=TOKEN_HALAMAN</pre>
+<div class="cmd"><code>chmod 600 /root/facebook/fb.env</code><button type="button" class="copy">Salin</button></div>
+<h2 id="posting">5. Coba posting dari VPS</h2>
+<p>Posting teks ke Halaman:</p>
+<div class="cmd"><code>source /root/facebook/fb.env &amp;&amp; curl -X POST &quot;https://graph.facebook.com/v26.0/$FB_PAGE_ID/feed&quot; -d &quot;message=Halo dari Hermes&quot; -d &quot;access_token=$FB_PAGE_TOKEN&quot;</code><button type="button" class="copy">Salin</button></div>
+<p>Unggah video ke Halaman:</p>
+<div class="cmd"><code>source /root/facebook/fb.env &amp;&amp; curl -X POST &quot;https://graph-video.facebook.com/v26.0/$FB_PAGE_ID/videos&quot; -F &quot;access_token=$FB_PAGE_TOKEN&quot; -F &quot;title=Judul video&quot; -F &quot;description=Deskripsi video&quot; -F &quot;source=@/root/video.mp4&quot;</code><button type="button" class="copy">Salin</button></div>
+<p>Kalau berhasil, Facebook membalas dengan sebuah <code class="i">id</code>. Untuk video yang sangat besar, Meta menyarankan metode unggah bertahap (resumable upload) yang dijelaskan di dokumentasi Video API.</p>
+<h2 id="hermes">6. Ajari Hermes</h2>
+<p>Kirim instruksi ini kepada Hermes dan minta ia menyimpannya sebagai keterampilan:</p>
+<div class="note">"Untuk memposting ke Halaman Facebook, baca token dari /root/facebook/fb.env, lalu pakai Graph API: endpoint /feed untuk teks dan graph-video.facebook.com /videos untuk video. Selalu tunjukkan draf caption kepada saya dulu sebelum memposting. Jangan pernah menampilkan isi token."</div>
+<h2 id="masalah">Kalau ada masalah</h2>
+<table><tr><th>Masalah</th><th>Solusi</th></tr>
+<tr><td>Error izin (code 200 atau 10)</td><td>Ulangi langkah 3 dan pastikan ketiga izin sudah dicentang serta Halaman yang benar dipilih.</td></tr>
+<tr><td>Token tidak valid (code 190)</td><td>Token kedaluwarsa atau dicabut. Ambil ulang token Halaman.</td></tr>
+<tr><td>Video gagal diunggah</td><td>Gunakan MP4. Untuk file besar, pakai metode resumable upload.</td></tr></table>
+<p>Halaman Facebook juga menjadi jembatan untuk Instagram. Lanjutkan ke <a href="/cara-integrasi-hermes-agent-dengan-instagram/">Cara Integrasi Hermes Agent dengan Instagram</a>.</p>
+</article>
+<section class="related wrap"><h2 class="sec-h" style="margin-top:0">Baca juga</h2><div class="grid"><a class="card" href="/cara-integrasi-hermes-agent-dengan-youtube/"><span class="cat">Integrasi Media Sosial</span><h3>Cara Integrasi Hermes Agent dengan YouTube (Upload Video Otomatis)</h3><p>Sambungkan Hermes Agent ke channel YouTube lewat YouTube Data API supaya agen bisa mengunggah video sendiri dari VPS, lengkap dengan skrip Python siap pakai.</p><span class="meta">7 Desember 2026 · 3 menit baca</span></a><a class="card" href="/cara-integrasi-hermes-agent-dengan-instagram/"><span class="cat">Integrasi Media Sosial</span><h3>Cara Integrasi Hermes Agent dengan Instagram (Posting Reels Otomatis)</h3><p>Sambungkan Hermes Agent ke akun Instagram profesional lewat Instagram API supaya agen bisa menerbitkan Reels dan foto otomatis dari VPS.</p><span class="meta">7 Desember 2026 · 3 menit baca</span></a><a class="card" href="/apa-itu-hermes-agent/"><span class="cat">Mengenal Agen AI</span><h3>Apa Itu Hermes Agent? Penjelasan Sederhana untuk Pemula</h3><p>Hermes Agent adalah agen AI gratis dan open source yang bisa bekerja sendiri, mengingat pengalaman, dan disambungkan ke Telegram. Ini bedanya dengan chatbot biasa.</p><span class="meta">7 Desember 2026 · 3 menit baca</span></a></div></section></main>
+<footer><div class="wrap"><div><b>Petra AI</b> · Tutorial AI, agen Hermes, dan otomasi untuk kreator & UMKM Indonesia<br>© 2026 Petrus Mulyono</div>
+<div><a href="/tentang/">Tentang</a><a href="/kontak/">Kontak</a><a href="/kebijakan-privasi/">Kebijakan Privasi</a><a href="/syarat-penggunaan/">Syarat Penggunaan</a><a href="/sitemap.xml">Peta situs</a></div></div></footer>
+<script src="/assets/site.js" defer></script>
+</body></html>

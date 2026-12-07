@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cara Menghubungkan Hermes Agent ke Telegram · Petra AI</title>
+<meta name="description" content="Buat bot Telegram pribadi supaya Anda bisa memberi perintah ke Hermes Agent dari HP, di mana saja, tanpa membuka terminal.">
+<link rel="canonical" href="https://petrusmulyono.tech/cara-menghubungkan-hermes-agent-ke-telegram/">
+<meta property="og:title" content="Cara Menghubungkan Hermes Agent ke Telegram"><meta property="og:description" content="Buat bot Telegram pribadi supaya Anda bisa memberi perintah ke Hermes Agent dari HP, di mana saja, tanpa membuka terminal.">
+<meta property="og:url" content="https://petrusmulyono.tech/cara-menghubungkan-hermes-agent-ke-telegram/"><meta property="og:type" content="article"><meta property="og:site_name" content="Petra AI">
+<meta name="google-adsense-account" content="ca-pub-3096058079184979">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3096058079184979" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d2bd8'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='Georgia'%3EP%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cara Menghubungkan Hermes Agent ke Telegram", "description": "Buat bot Telegram pribadi supaya Anda bisa memberi perintah ke Hermes Agent dari HP, di mana saja, tanpa membuka terminal.", "datePublished": "2026-12-07", "author": {"@type": "Person", "name": "Petrus Mulyono"}, "publisher": {"@type": "Organization", "name": "Petra AI"}, "mainEntityOfPage": "https://petrusmulyono.tech/cara-menghubungkan-hermes-agent-ke-telegram/", "inLanguage": "id"}</script></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="/"><span class="logo">P</span>Petra AI</a><nav class="menu"><a href="/">Beranda</a><a href="/tutorial/" class="on">Tutorial</a><a href="/aplikasi/">Aplikasi</a><a href="/tentang/">Tentang</a><a href="/kontak/">Kontak</a></nav></div></header>
+<main><article class="art wrap"><div class="crumb"><a href="/">Beranda</a> › <a href="/tutorial/#memasang-hermes">Memasang Hermes</a></div>
+<h1>Cara Menghubungkan Hermes Agent ke Telegram</h1><p class="lead">Buat bot Telegram pribadi supaya Anda bisa memberi perintah ke Hermes Agent dari HP, di mana saja, tanpa membuka terminal.</p>
+<div class="meta">Oleh Petrus Mulyono · 7 Desember 2026 · 3 menit baca</div>
+<nav class="toc"><b>Isi artikel</b><ol><li><a href="#bot">1. Buat bot di BotFather</a></li><li><a href="#id">2. Cari ID Telegram Anda</a></li><li><a href="#setup">3. Jalankan wizard gateway</a></li><li><a href="#jalan">4. Nyalakan gateway</a></li><li><a href="#tips">Tips memakai Hermes lewat Telegram</a></li><li><a href="#masalah">Kalau ada masalah</a></li></ol></nav>
+<p>Hermes Agent paling enak dipakai lewat aplikasi pesan. Dengan Telegram, Anda bisa memberi tugas ke agen dari HP saat sedang di luar rumah, dan agen membalas seperti teman chat biasa.</p>
+<h2 id="bot">1. Buat bot di BotFather</h2>
+<ol><li>Buka Telegram dan cari akun resmi <b>@BotFather</b> (bercentang biru).</li><li>Kirim perintah <code class="i">/newbot</code>.</li><li>Isi nama bot, misalnya Miky Asisten, lalu username yang berakhiran <code class="i">bot</code>, misalnya <code class="i">miky_asisten_bot</code>.</li><li>BotFather memberi Anda <b>token bot</b>. Salin dan simpan baik-baik.</li></ol>
+<div class="cmd"><code>/newbot</code><button type="button" class="copy">Salin</button></div>
+<div class="warn">Siapa pun yang memegang token bot bisa mengendalikan bot Anda. Jangan bagikan dan blur saat merekam layar.</div>
+<h2 id="id">2. Cari ID Telegram Anda</h2>
+<p>Supaya hanya Anda yang bisa memerintah agen, Hermes perlu tahu ID akun Telegram Anda. Kirim pesan apa saja ke bot pencari ID seperti <b>@userinfobot</b>, lalu catat angka ID yang dibalasnya.</p>
+<h2 id="setup">3. Jalankan wizard gateway</h2>
+<p>Di terminal tempat Hermes terpasang, jalankan:</p>
+<div class="cmd"><code>hermes gateway setup</code><button type="button" class="copy">Salin</button></div>
+<p>Pilih Telegram, tempel token bot, lalu masukkan ID Telegram Anda sebagai pengguna yang diizinkan.</p>
+<h2 id="jalan">4. Nyalakan gateway</h2>
+<div class="cmd"><code>hermes gateway run</code><button type="button" class="copy">Salin</button></div>
+<p>Buka bot Anda di Telegram dan kirim <i>"Halo"</i>. Kalau Hermes membalas, sambungan berhasil.</p>
+<p>Di VPS atau STB, jalankan gateway di dalam sesi tmux supaya tetap hidup setelah terminal ditutup:</p>
+<div class="cmd"><code>tmux new -s hermes</code><button type="button" class="copy">Salin</button></div>
+<p>Di dalam sesi itu jalankan <code class="i">hermes gateway run</code>, lalu tekan <code class="i">Ctrl+B</code> kemudian <code class="i">D</code> untuk keluar tanpa mematikannya.</p>
+<h2 id="tips">Tips memakai Hermes lewat Telegram</h2>
+<ul><li>Beri tugas yang jelas dan lengkap dalam satu pesan.</li><li>Minta Hermes menyimpan cara kerja yang berulang sebagai keterampilan, supaya Anda tidak perlu menjelaskan ulang.</li><li>Untuk pekerjaan yang mengubah sesuatu, misalnya memposting atau menghapus file, minta Hermes selalu menunjukkan rencananya dulu.</li></ul>
+<h2 id="masalah">Kalau ada masalah</h2>
+<table><tr><th>Masalah</th><th>Solusi</th></tr>
+<tr><td>Bot tidak membalas</td><td>Pastikan <code class="i">hermes gateway run</code> masih berjalan. Cek dengan <code class="i">tmux attach -t hermes</code>.</td></tr>
+<tr><td>Bot menolak perintah</td><td>ID Telegram yang diizinkan salah. Jalankan ulang <code class="i">hermes gateway setup</code>.</td></tr>
+<tr><td>Balasan lambat atau error 429</td><td>Model gratis sedang ramai atau jatahnya habis. Ganti model dengan <code class="i">hermes model</code>.</td></tr></table>
+</article>
+<section class="related wrap"><h2 class="sec-h" style="margin-top:0">Baca juga</h2><div class="grid"><a class="card" href="/cara-download-hermes-di-komputer-gratis/"><span class="cat">Memasang Hermes</span><h3>Cara Download Hermes di Komputer Gratis (dari Nol sampai Bisa Ngobrol)</h3><p>Panduan lengkap memasang Ubuntu, menginstal Hermes Agent, dan menyambungkannya ke model gratis OpenRouter. Cocok untuk pemula, setiap perintah tinggal disalin.</p><span class="meta">7 Desember 2026 · 3 menit baca</span></a><a class="card" href="/cara-download-hermes-di-stb-armbian-gratis/"><span class="cat">Memasang Hermes</span><h3>Cara Download Hermes di STB Armbian Gratis (HG680P dan B860H)</h3><p>Ubah STB bekas berchip Amlogic S905X menjadi server Hermes Agent yang menyala 24 jam dengan Armbian dan model gratis OpenRouter.</p><span class="meta">7 Desember 2026 · 3 menit baca</span></a><a class="card" href="/cara-install-hermes-agent-di-vps-hostinger/"><span class="cat">Memasang Hermes</span><h3>Cara Install Hermes Agent di VPS Hostinger</h3><p>Dua cara memasang Hermes Agent di VPS Hostinger: template sekali klik dengan Docker, atau pemasangan langsung lewat terminal. Lengkap dengan cara menjalankannya 24 jam.</p><span class="meta">7 Desember 2026 · 3 menit baca</span></a></div></section></main>
+<footer><div class="wrap"><div><b>Petra AI</b> · Tutorial AI, agen Hermes, dan otomasi untuk kreator & UMKM Indonesia<br>© 2026 Petrus Mulyono</div>
+<div><a href="/tentang/">Tentang</a><a href="/kontak/">Kontak</a><a href="/kebijakan-privasi/">Kebijakan Privasi</a><a href="/syarat-penggunaan/">Syarat Penggunaan</a><a href="/sitemap.xml">Peta situs</a></div></div></footer>
+<script src="/assets/site.js" defer></script>
+</body></html>

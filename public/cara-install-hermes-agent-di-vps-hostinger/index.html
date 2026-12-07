@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cara Install Hermes Agent di VPS Hostinger · Petra AI</title>
+<meta name="description" content="Dua cara memasang Hermes Agent di VPS Hostinger: template sekali klik dengan Docker, atau pemasangan langsung lewat terminal. Lengkap dengan cara menjalankannya 24 jam.">
+<link rel="canonical" href="https://petrusmulyono.tech/cara-install-hermes-agent-di-vps-hostinger/">
+<meta property="og:title" content="Cara Install Hermes Agent di VPS Hostinger"><meta property="og:description" content="Dua cara memasang Hermes Agent di VPS Hostinger: template sekali klik dengan Docker, atau pemasangan langsung lewat terminal. Lengkap dengan cara menjalankannya 24 jam.">
+<meta property="og:url" content="https://petrusmulyono.tech/cara-install-hermes-agent-di-vps-hostinger/"><meta property="og:type" content="article"><meta property="og:site_name" content="Petra AI">
+<meta name="google-adsense-account" content="ca-pub-3096058079184979">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3096058079184979" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d2bd8'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='Georgia'%3EP%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cara Install Hermes Agent di VPS Hostinger", "description": "Dua cara memasang Hermes Agent di VPS Hostinger: template sekali klik dengan Docker, atau pemasangan langsung lewat terminal. Lengkap dengan cara menjalankannya 24 jam.", "datePublished": "2026-12-07", "author": {"@type": "Person", "name": "Petrus Mulyono"}, "publisher": {"@type": "Organization", "name": "Petra AI"}, "mainEntityOfPage": "https://petrusmulyono.tech/cara-install-hermes-agent-di-vps-hostinger/", "inLanguage": "id"}</script></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="/"><span class="logo">P</span>Petra AI</a><nav class="menu"><a href="/">Beranda</a><a href="/tutorial/" class="on">Tutorial</a><a href="/aplikasi/">Aplikasi</a><a href="/tentang/">Tentang</a><a href="/kontak/">Kontak</a></nav></div></header>
+<main><article class="art wrap"><div class="crumb"><a href="/">Beranda</a> › <a href="/tutorial/#memasang-hermes">Memasang Hermes</a></div>
+<h1>Cara Install Hermes Agent di VPS Hostinger</h1><p class="lead">Dua cara memasang Hermes Agent di VPS Hostinger: template sekali klik dengan Docker, atau pemasangan langsung lewat terminal. Lengkap dengan cara menjalankannya 24 jam.</p>
+<div class="meta">Oleh Petrus Mulyono · 7 Desember 2026 · 3 menit baca</div>
+<nav class="toc"><b>Isi artikel</b><ol><li><a href="#pilih">Dua cara memasang</a></li><li><a href="#template">Cara 1: Template sekali klik</a></li><li><a href="#native">Cara 2: Pemasangan langsung</a></li><li><a href="#24jam">Supaya menyala 24 jam</a></li><li><a href="#aman">Jaga keamanan VPS</a></li></ol></nav>
+<p>Kalau Anda ingin Hermes Agent menyala 24 jam tanpa harus menyalakan komputer atau STB di rumah, VPS adalah pilihan paling praktis. Di artikel ini saya memakai VPS Hostinger, karena dari situlah agen Petra AI saya berjalan setiap hari.</p>
+<h2 id="pilih">Dua cara memasang</h2>
+<table><tr><th>Cara</th><th>Kelebihan</th><th>Cocok untuk</th></tr>
+<tr><td>Template sekali klik (Docker)</td><td>Paling cepat, tanpa mengetik perintah pemasangan</td><td>VPS baru yang khusus untuk Hermes</td></tr>
+<tr><td>Pemasangan langsung (native)</td><td>Lebih ringan, mudah digabung dengan program lain di VPS yang sama</td><td>VPS yang juga menjalankan situs atau aplikasi lain</td></tr></table>
+<p>Hostinger menyarankan VPS yang lebih besar untuk cara Docker. Untuk pemasangan langsung dengan model AI dari OpenRouter, VPS kecil seperti KVM 1 sudah cukup karena pekerjaan berat dilakukan di server model, bukan di VPS Anda.</p>
+<h2 id="template">Cara 1: Template sekali klik</h2>
+<ol><li>Masuk ke hPanel Hostinger, buka menu VPS, lalu pilih server Anda.</li><li>Buka bagian sistem operasi atau Docker Manager, lalu cari template Hermes Agent.</li><li>Pasang template tersebut. Hostinger akan menyiapkan Hermes di dalam kontainer.</li><li>Setelah selesai, buka terminal web untuk kontainer Hermes dari Docker Manager. Wizard pengaturan akan menanyakan model AI yang ingin dipakai.</li></ol>
+<div class="cmd"><code>https://hpanel.hostinger.com</code><button type="button" class="copy">Salin</button></div>
+<div class="warn">Memasang ulang sistem operasi VPS lewat template akan <b>menghapus semua isi VPS</b>. Jangan pakai cara ini di VPS yang sudah berisi situs atau aplikasi Anda.</div>
+<h2 id="native">Cara 2: Pemasangan langsung</h2>
+<p>Buka terminal VPS dari hPanel (tombol Terminal di halaman VPS), lalu perbarui sistem:</p>
+<div class="cmd"><code>apt update &amp;&amp; apt upgrade -y</code><button type="button" class="copy">Salin</button></div>
+<div class="cmd"><code>apt install -y git curl xz-utils</code><button type="button" class="copy">Salin</button></div>
+<p>Jalankan pemasang resmi Hermes:</p>
+<div class="cmd"><code>curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash</code><button type="button" class="copy">Salin</button></div>
+<div class="cmd"><code>source ~/.bashrc</code><button type="button" class="copy">Salin</button></div>
+<p>Pilih model AI. Untuk mulai gratis, pilih OpenRouter dan model berakhiran <code class="i">:free</code>.</p>
+<div class="cmd"><code>hermes model</code><button type="button" class="copy">Salin</button></div>
+<div class="cmd"><code>hermes doctor</code><button type="button" class="copy">Salin</button></div>
+<h2 id="24jam">Supaya menyala 24 jam</h2>
+<p>Hermes di VPS paling enak dipakai lewat Telegram. Siapkan sambungannya dengan wizard bawaan:</p>
+<div class="cmd"><code>hermes gateway setup</code><button type="button" class="copy">Salin</button></div>
+<p>Supaya gateway tetap berjalan setelah terminal ditutup, jalankan di dalam sesi tmux:</p>
+<div class="cmd"><code>apt install -y tmux</code><button type="button" class="copy">Salin</button></div>
+<div class="cmd"><code>tmux new -s hermes</code><button type="button" class="copy">Salin</button></div>
+<div class="cmd"><code>hermes gateway run</code><button type="button" class="copy">Salin</button></div>
+<p>Keluar dari sesi tanpa mematikannya dengan menekan <code class="i">Ctrl+B</code> lalu <code class="i">D</code>. Untuk kembali ke sesi itu:</p>
+<div class="cmd"><code>tmux attach -t hermes</code><button type="button" class="copy">Salin</button></div>
+<p>Panduan lengkap Telegram ada di artikel <a href="/cara-menghubungkan-hermes-agent-ke-telegram/">Cara Menghubungkan Hermes Agent ke Telegram</a>.</p>
+<h2 id="aman">Jaga keamanan VPS</h2>
+<ul><li>Pakai kata sandi root yang kuat, atau lebih baik kunci SSH.</li><li>Jangan menaruh kunci API di dalam kode yang diunggah ke GitHub.</li><li>Perbarui sistem secara berkala dengan <code class="i">apt update && apt upgrade -y</code>.</li><li>Perbarui Hermes dengan <code class="i">hermes update</code>.</li></ul>
+<p>Setelah Hermes berjalan, Anda bisa memberinya kantor sendiri. Lihat <a href="/cara-membuat-kantor-ai-dan-menyambungkan-hermes/">Cara Membuat Kantor AI</a>.</p>
+</article>
+<section class="related wrap"><h2 class="sec-h" style="margin-top:0">Baca juga</h2><div class="grid"><a class="card" href="/cara-download-hermes-di-komputer-gratis/"><span class="cat">Memasang Hermes</span><h3>Cara Download Hermes di Komputer Gratis (dari Nol sampai Bisa Ngobrol)</h3><p>Panduan lengkap memasang Ubuntu, menginstal Hermes Agent, dan menyambungkannya ke model gratis OpenRouter. Cocok untuk pemula, setiap perintah tinggal disalin.</p><span class="meta">7 Desember 2026 · 3 menit baca</span></a><a class="card" href="/cara-download-hermes-di-stb-armbian-gratis/"><span class="cat">Memasang Hermes</span><h3>Cara Download Hermes di STB Armbian Gratis (HG680P dan B860H)</h3><p>Ubah STB bekas berchip Amlogic S905X menjadi server Hermes Agent yang menyala 24 jam dengan Armbian dan model gratis OpenRouter.</p><span class="meta">7 Desember 2026 · 3 menit baca</span></a><a class="card" href="/cara-menghubungkan-hermes-agent-ke-telegram/"><span class="cat">Memasang Hermes</span><h3>Cara Menghubungkan Hermes Agent ke Telegram</h3><p>Buat bot Telegram pribadi supaya Anda bisa memberi perintah ke Hermes Agent dari HP, di mana saja, tanpa membuka terminal.</p><span class="meta">7 Desember 2026 · 3 menit baca</span></a></div></section></main>
+<footer><div class="wrap"><div><b>Petra AI</b> · Tutorial AI, agen Hermes, dan otomasi untuk kreator & UMKM Indonesia<br>© 2026 Petrus Mulyono</div>
+<div><a href="/tentang/">Tentang</a><a href="/kontak/">Kontak</a><a href="/kebijakan-privasi/">Kebijakan Privasi</a><a href="/syarat-penggunaan/">Syarat Penggunaan</a><a href="/sitemap.xml">Peta situs</a></div></div></footer>
+<script src="/assets/site.js" defer></script>
+</body></html>

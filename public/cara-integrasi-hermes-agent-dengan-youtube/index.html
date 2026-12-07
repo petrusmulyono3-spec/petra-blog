@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cara Integrasi Hermes Agent dengan YouTube (Upload Video Otomatis) · Petra AI</title>
+<meta name="description" content="Sambungkan Hermes Agent ke channel YouTube lewat YouTube Data API supaya agen bisa mengunggah video sendiri dari VPS, lengkap dengan skrip Python siap pakai.">
+<link rel="canonical" href="https://petrusmulyono.tech/cara-integrasi-hermes-agent-dengan-youtube/">
+<meta property="og:title" content="Cara Integrasi Hermes Agent dengan YouTube (Upload Video Otomatis)"><meta property="og:description" content="Sambungkan Hermes Agent ke channel YouTube lewat YouTube Data API supaya agen bisa mengunggah video sendiri dari VPS, lengkap dengan skrip Python siap pakai.">
+<meta property="og:url" content="https://petrusmulyono.tech/cara-integrasi-hermes-agent-dengan-youtube/"><meta property="og:type" content="article"><meta property="og:site_name" content="Petra AI">
+<meta name="google-adsense-account" content="ca-pub-3096058079184979">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3096058079184979" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d2bd8'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='Georgia'%3EP%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cara Integrasi Hermes Agent dengan YouTube (Upload Video Otomatis)", "description": "Sambungkan Hermes Agent ke channel YouTube lewat YouTube Data API supaya agen bisa mengunggah video sendiri dari VPS, lengkap dengan skrip Python siap pakai.", "datePublished": "2026-12-07", "author": {"@type": "Person", "name": "Petrus Mulyono"}, "publisher": {"@type": "Organization", "name": "Petra AI"}, "mainEntityOfPage": "https://petrusmulyono.tech/cara-integrasi-hermes-agent-dengan-youtube/", "inLanguage": "id"}</script></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="/"><span class="logo">P</span>Petra AI</a><nav class="menu"><a href="/">Beranda</a><a href="/tutorial/" class="on">Tutorial</a><a href="/aplikasi/">Aplikasi</a><a href="/tentang/">Tentang</a><a href="/kontak/">Kontak</a></nav></div></header>
+<main><article class="art wrap"><div class="crumb"><a href="/">Beranda</a> › <a href="/tutorial/#integrasi-media-sosial">Integrasi Media Sosial</a></div>
+<h1>Cara Integrasi Hermes Agent dengan YouTube (Upload Video Otomatis)</h1><p class="lead">Sambungkan Hermes Agent ke channel YouTube lewat YouTube Data API supaya agen bisa mengunggah video sendiri dari VPS, lengkap dengan skrip Python siap pakai.</p>
+<div class="meta">Oleh Petrus Mulyono · 7 Desember 2026 · 3 menit baca</div>
+<nav class="toc"><b>Isi artikel</b><ol><li><a href="#cloud">1. Siapkan proyek Google Cloud</a></li><li><a href="#token">2. Buat token izin di komputer</a></li><li><a href="#vps">3. Pindahkan token ke VPS dan pasang pustaka</a></li><li><a href="#skrip">4. Skrip unggah</a></li><li><a href="#hermes">5. Ajari Hermes memakainya</a></li><li><a href="#masalah">Kalau ada masalah</a></li></ol></nav>
+<p>Setelah Hermes Agent berjalan, salah satu pekerjaan paling berguna yang bisa diserahkan kepadanya adalah mengunggah video ke YouTube. Saya memakai cara ini untuk channel Shorts saya: video jadi disimpan di VPS, lalu agen mengunggahnya sendiri dengan judul dan deskripsi yang sudah disiapkan.</p>
+<p>Caranya memakai <b>YouTube Data API</b> resmi dari Google. Ada tiga bagian: menyiapkan proyek di Google Cloud, membuat token izin sekali saja, lalu memberi Hermes skrip untuk mengunggah.</p>
+<h2 id="cloud">1. Siapkan proyek Google Cloud</h2>
+<ol><li>Buka Google Cloud Console dan buat proyek baru, misalnya <code class="i">hermes-youtube</code>.</li>
+<li>Buka menu APIs &amp; Services → Library, cari <b>YouTube Data API v3</b>, lalu klik Enable.</li>
+<li>Buka bagian OAuth consent screen (Google Auth Platform). Isi nama aplikasi dan email Anda, pilih tipe External, lalu tambahkan email Google Anda sebagai test user.</li>
+<li>Buka Credentials → Create Credentials → OAuth client ID, pilih tipe <b>Desktop app</b>, lalu unduh file JSON-nya. Ganti namanya menjadi <code class="i">client_secret.json</code>.</li></ol>
+<div class="cmd"><code>https://console.cloud.google.com</code><button type="button" class="copy">Salin</button></div>
+<div class="note">Selama aplikasi masih berstatus Testing, token izin biasanya kedaluwarsa setelah sekitar 7 hari. Untuk pemakaian rutin, ubah status aplikasi menjadi <b>In production</b> di halaman OAuth consent screen.</div>
+<h2 id="token">2. Buat token izin di komputer</h2>
+<p>VPS tidak punya peramban, jadi izin pertama kita buat di komputer biasa. Pasang Python di komputer Anda, taruh <code class="i">client_secret.json</code> di satu folder, lalu pasang pustakanya:</p>
+<div class="cmd"><code>pip install google-auth-oauthlib google-api-python-client</code><button type="button" class="copy">Salin</button></div>
+<p>Simpan kode berikut sebagai <code class="i">auth.py</code> di folder yang sama, lalu jalankan dengan <code class="i">python auth.py</code>. Peramban akan terbuka. Pilih akun Google pemilik channel, lalu izinkan.</p>
+<pre class="code">from google_auth_oauthlib.flow import InstalledAppFlow
+
+SCOPES = [&quot;https://www.googleapis.com/auth/youtube.upload&quot;]
+flow = InstalledAppFlow.from_client_secrets_file(&quot;client_secret.json&quot;, SCOPES)
+creds = flow.run_local_server(port=0)
+open(&quot;token.json&quot;, &quot;w&quot;).write(creds.to_json())
+print(&quot;token.json berhasil dibuat&quot;)</pre>
+<p>Hasilnya adalah file <code class="i">token.json</code>. File ini setara dengan kunci channel Anda, jadi jangan pernah membagikannya.</p>
+<h2 id="vps">3. Pindahkan token ke VPS dan pasang pustaka</h2>
+<p>Di VPS, buat folder dan lingkungan Python khusus:</p>
+<div class="cmd"><code>mkdir -p /root/youtube &amp;&amp; cd /root/youtube &amp;&amp; python3 -m venv venv</code><button type="button" class="copy">Salin</button></div>
+<div class="cmd"><code>/root/youtube/venv/bin/pip install google-auth-oauthlib google-api-python-client</code><button type="button" class="copy">Salin</button></div>
+<p>Kirim <code class="i">token.json</code> dari komputer ke VPS. Dari Command Prompt Windows, ganti <code class="i">IP_VPS</code> dengan alamat VPS Anda:</p>
+<div class="cmd"><code>scp token.json root@IP_VPS:/root/youtube/</code><button type="button" class="copy">Salin</button></div>
+<h2 id="skrip">4. Skrip unggah</h2>
+<p>Simpan kode berikut sebagai <code class="i">/root/youtube/yt_upload.py</code>. Skrip ini memperbarui token secara otomatis kalau sudah kedaluwarsa, lalu mengunggah video.</p>
+<pre class="code">#!/usr/bin/env python3
+# yt_upload.py  -  unggah video ke YouTube
+# Pakai: python yt_upload.py video.mp4 &quot;Judul&quot; &quot;Deskripsi&quot; public
+import sys
+from google.oauth2.credentials import Credentials
+from google.auth.transport.requests import Request
+from googleapiclient.discovery import build
+from googleapiclient.http import MediaFileUpload
+
+SCOPES = [&quot;https://www.googleapis.com/auth/youtube.upload&quot;]
+TOKEN = &quot;/root/youtube/token.json&quot;
+
+video, title, desc = sys.argv[1], sys.argv[2], sys.argv[3]
+privacy = sys.argv[4] if len(sys.argv) &gt; 4 else &quot;private&quot;
+
+creds = Credentials.from_authorized_user_file(TOKEN, SCOPES)
+if creds.expired and creds.refresh_token:
+    creds.refresh(Request())
+    open(TOKEN, &quot;w&quot;).write(creds.to_json())
+
+yt = build(&quot;youtube&quot;, &quot;v3&quot;, credentials=creds)
+body = {
+    &quot;snippet&quot;: {&quot;title&quot;: title, &quot;description&quot;: desc, &quot;categoryId&quot;: &quot;22&quot;},
+    &quot;status&quot;: {&quot;privacyStatus&quot;: privacy, &quot;selfDeclaredMadeForKids&quot;: False},
+}
+req = yt.videos().insert(part=&quot;snippet,status&quot;, body=body,
+                         media_body=MediaFileUpload(video, chunksize=-1, resumable=True))
+resp = None
+while resp is None:
+    status, resp = req.next_chunk()
+print(&quot;Berhasil: https://youtu.be/&quot; + resp[&quot;id&quot;])</pre>
+<p>Coba unggah satu video sebagai private dulu:</p>
+<div class="cmd"><code>/root/youtube/venv/bin/python /root/youtube/yt_upload.py video.mp4 &quot;Tes unggah&quot; &quot;Tes dari VPS&quot; private</code><button type="button" class="copy">Salin</button></div>
+<h2 id="hermes">5. Ajari Hermes memakainya</h2>
+<p>Setelah tes berhasil, beri tahu Hermes cara memakai skrip ini. Kirim pesan seperti ini lewat Telegram atau terminal, lalu minta ia menyimpannya sebagai keterampilan:</p>
+<div class="note">"Kalau saya minta mengunggah video ke YouTube, jalankan <code class="i">/root/youtube/venv/bin/python /root/youtube/yt_upload.py FILE "JUDUL" "DESKRIPSI" public</code>. Tanyakan judul dan deskripsi dulu kalau belum saya berikan. Laporkan tautan videonya setelah selesai. Simpan ini sebagai keterampilan."</div>
+<p>Mulai sekarang Anda cukup berkata "unggah video kemarin ke YouTube", dan Hermes menjalankan skripnya sendiri.</p>
+<h2 id="masalah">Kalau ada masalah</h2>
+<table><tr><th>Masalah</th><th>Solusi</th></tr>
+<tr><td><code class="i">invalid_grant</code></td><td>Token kedaluwarsa. Ulangi langkah 2 dan ubah status aplikasi ke In production.</td></tr>
+<tr><td><code class="i">quotaExceeded</code></td><td>Jatah API harian habis. Tunggu sampai jatah direset keesokan harinya.</td></tr>
+<tr><td>Video terkunci sebagai private</td><td>Pada sebagian proyek API yang belum diaudit, YouTube menahan video sebagai private. Ajukan audit lewat formulir YouTube API Services, atau ubah status video secara manual di YouTube Studio.</td></tr>
+<tr><td><code class="i">403 forbidden</code></td><td>Pastikan akun yang memberi izin adalah pemilik channel.</td></tr></table>
+</article>
+<section class="related wrap"><h2 class="sec-h" style="margin-top:0">Baca juga</h2><div class="grid"><a class="card" href="/cara-integrasi-hermes-agent-dengan-halaman-facebook/"><span class="cat">Integrasi Media Sosial</span><h3>Cara Integrasi Hermes Agent dengan Halaman Facebook</h3><p>Hubungkan Hermes Agent ke Halaman Facebook lewat Graph API supaya agen bisa memposting teks dan video ke Halaman Anda secara otomatis.</p><span class="meta">7 Desember 2026 · 3 menit baca</span></a><a class="card" href="/cara-integrasi-hermes-agent-dengan-instagram/"><span class="cat">Integrasi Media Sosial</span><h3>Cara Integrasi Hermes Agent dengan Instagram (Posting Reels Otomatis)</h3><p>Sambungkan Hermes Agent ke akun Instagram profesional lewat Instagram API supaya agen bisa menerbitkan Reels dan foto otomatis dari VPS.</p><span class="meta">7 Desember 2026 · 3 menit baca</span></a><a class="card" href="/apa-itu-hermes-agent/"><span class="cat">Mengenal Agen AI</span><h3>Apa Itu Hermes Agent? Penjelasan Sederhana untuk Pemula</h3><p>Hermes Agent adalah agen AI gratis dan open source yang bisa bekerja sendiri, mengingat pengalaman, dan disambungkan ke Telegram. Ini bedanya dengan chatbot biasa.</p><span class="meta">7 Desember 2026 · 3 menit baca</span></a></div></section></main>
+<footer><div class="wrap"><div><b>Petra AI</b> · Tutorial AI, agen Hermes, dan otomasi untuk kreator & UMKM Indonesia<br>© 2026 Petrus Mulyono</div>
+<div><a href="/tentang/">Tentang</a><a href="/kontak/">Kontak</a><a href="/kebijakan-privasi/">Kebijakan Privasi</a><a href="/syarat-penggunaan/">Syarat Penggunaan</a><a href="/sitemap.xml">Peta situs</a></div></div></footer>
+<script src="/assets/site.js" defer></script>
+</body></html>
